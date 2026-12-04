@@ -2,6 +2,28 @@
 import numpy as np
 
 
+def handle_creation(rows, cols):
+    """функция обработки выбора способа создания массива"""
+    if rows is None:
+        print("Сначала задайте размер массива (пункт 1)")
+        return None
+    print("1 — ввод вручную, 2 — автоматически, 3 — назад")
+    sub = input("Выберите вариант: ").strip()
+    if sub == "1":
+        array = create_manual(rows, cols)
+        print("Массив создан:")
+        print(array)
+        return array
+    if sub == "2":
+        array = create_auto(rows, cols)
+        print("Массив создан автоматически:")
+        print(array)
+        return array
+    if sub != "3":
+        print("Нет такого пункта")
+    return None
+
+
 def main():
     """функция меню"""
     array = None
@@ -18,23 +40,9 @@ def main():
             rows, cols = input_size()
             print(f"Размер массива: {rows} x {cols}")
         elif choice == "2":
-            if rows is None:
-                print("Сначала задайте размер массива (пункт 1)")
-                continue
-            print("1 — ввод вручную, 2 — автоматически, 3 — назад")
-            sub = input("Выберите вариант: ").strip()
-            if sub == "1":
-                array = create_manual(rows, cols)
-                print("Массив создан:")
-                print(array)
-            elif sub == "2":
-                array = create_auto(rows, cols)
-                print("Массив создан автоматически:")
-                print(array)
-            elif sub == "3":
-                pass
-            else:
-                print("Нет такого пункта")
+            new_array = handle_creation(rows, cols)
+            if new_array is not None:
+                array = new_array
         elif choice == "3":
             if array is None:
                 print("Массив еще не создан")
