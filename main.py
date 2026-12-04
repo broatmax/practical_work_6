@@ -1,7 +1,9 @@
+"""программа для работы с двумерными массивами"""
 import numpy as np
 
 
 def main():
+    """функция меню"""
     array = None
     rows = cols = None
     while True:
@@ -47,6 +49,7 @@ def main():
             print("Нет такого пункта")
 
 def input_int(prompt):
+    """функция для обработки ввода числа"""
     while True:
         try:
             return int(input(prompt))
@@ -55,6 +58,7 @@ def input_int(prompt):
 
 
 def input_size():
+    """функция для обработки ввода размера массива"""
     while True:
         rows = input_int("Количество строк: ")
         cols = input_int("Количество столбцов: ")
@@ -63,6 +67,7 @@ def input_size():
         print("Числа должны быть положительными!")
 
 def create_manual(rows, cols):
+    """функция обработки ручного ввода элементов массива"""
     arr = np.zeros((rows, cols), dtype=int)
     print("Вводите элементы построчно:")
     for i in range(rows):
@@ -72,9 +77,11 @@ def create_manual(rows, cols):
 
 
 def create_auto(rows, cols):
+    """функция для автоматического заполения массива"""
     return np.random.randint(0, 101, (rows, cols))
 
 def func_16(arr):
+    """функция №16 из списка"""
     found = False
     for i in range(arr.shape[0]):
         if np.any(arr[i] == 10):
@@ -84,6 +91,7 @@ def func_16(arr):
         print("Строк с элементом, равным 10, нет")
 
 def func_18(arr):
+    """функция №18 из списка"""
     res = arr.copy()
     res[[0, -1]] = res[[-1, 0]]
     print("Массив после замены строк:")
@@ -92,6 +100,7 @@ def func_18(arr):
 
 
 def func_19(arr):
+    """функция №19 из списка"""
     res = arr.copy()
     res[:, [0, -1]] = res[:, [-1, 0]]
     print("Массив после замены столбцов:")
@@ -99,11 +108,13 @@ def func_19(arr):
     return res
 
 def func_22(arr):
+    """функция №22 из списка"""
     total = int(arr[arr % 2 == 0].sum())
     print("Сумма четных элементов:", total)
 
 
 def func_28(arr):
+    """функция №28 из списка"""
     values, counts = np.unique(arr, return_counts=True)
     singles = values[counts == 1]
     if singles.size == 0:
@@ -116,6 +127,7 @@ def func_28(arr):
 
 
 def functions_menu(arr):
+    """функция для меню различных действий с массивом"""
     if arr is None:
         print("Сначала создайте массив (пункты 1 и 2)")
         return
